@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Animated Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Animated gradient background */
+      .animated-bg {
+        background: linear-gradient(
+          270deg,
+          #0f172a,
+          #1e3a8a,
+          #7c3aed,
+          #ef4444,
+          #06b6d4
+        );
+        background-size: 1200% 1200%;
+        animation: gradientMove 18s ease infinite;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Glassy calculator card */
+      .calculator-card {
+        background: rgba(17, 24, 39, 0.55);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* subtle neon glow for card */
+      .card-glow {
+        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.12),
+          0 4px 12px rgba(2, 6, 23, 0.6);
+      }
+
+      /* Display text overflow handling */
+      .display {
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center animated-bg p-6">
+    <div class="calculator-card card-glow p-6 rounded-2xl w-80 shadow-2xl">
+      <!-- Display -->
+      <div
+        id="display"
+        class="display bg-gray-900 text-white text-right text-3xl p-4 rounded-lg mb-4 min-h-[3.25rem] overflow-x-auto"
+      >
+        0
+      </div>
+
+      <!-- Buttons Grid -->
+      <div class="grid grid-cols-4 gap-3">
+        <!-- Row 1 -->
+        <button class="btn bg-red-500 text-white" data-action="clear">C</button>
+        <button
+          class="btn bg-gray-600 text-white"
+          data-action="operator"
+          data-value="/"
+        >
+          ÷
+        </button>
+        <button
+          class="btn bg-gray-600 text-white"
+          data-action="operator"
+          data-value="*"
+        >
+          ×
+        </button>
+        <button class="btn bg-gray-600 text-white" data-action="back">⌫</button>
+
+        <!-- Row 2 -->
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="7"
+        >
+          7
+        </button>
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="8"
+        >
+          8
+        </button>
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="9"
+        >
+          9
+        </button>
+        <button
+          class="btn bg-gray-600 text-white"
+          data-action="operator"
+          data-value="-"
+        >
+          −
+        </button>
+
+        <!-- Row 3 -->
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="4"
+        >
+          4
+        </button>
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="5"
+        >
+          5
+        </button>
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="6"
+        >
+          6
+        </button>
+        <button
+          class="btn bg-gray-600 text-white"
+          data-action="operator"
+          data-value="+"
+        >
+          +
+        </button>
+
+        <!-- Row 4 -->
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="1"
+        >
+          1
+        </button>
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="2"
+        >
+          2
+        </button>
+        <button
+          class="btn bg-gray-700 text-white"
+          data-action="number"
+          data-value="3"
+        >
+          3
+        </button>
+        <button
+          class="btn row-span-2 bg-green-500 text-white"
+          data-action="equals"
+        >
+          =
+        </button>
+
+        <!-- Row 5 -->
+        <button
+          class="btn bg-gray-700 text-white col-span-2"
+          data-action="number"
+          data-value="0"
+        >
+          0
+        </button>
+        <button class="btn bg-gray-700 text-white" data-action="dot">.</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
